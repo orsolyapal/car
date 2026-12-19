@@ -47,6 +47,7 @@ class CarController extends Controller
         $color = DB::table('colors')->where('name', $validatedData['color'])->first();
         $validatedData['type_id'] = $type->id;
         $validatedData['color_id'] = $color->id;
+        $validatedData['created_at'] = now();
         unset($validatedData['type'], $validatedData['color']);
         
         $last_id = DB::table('cars')->insertGetId($validatedData);
@@ -75,6 +76,7 @@ class CarController extends Controller
         $color = DB::table('colors')->where('name', $validatedData['color'])->first();
         $validatedData['type_id'] = $type->id;
         $validatedData['color_id'] = $color->id;
+        $validatedData['updated_at'] = now();
         unset($validatedData['type'], $validatedData['color']);
 
         DB::table('cars')->where('id', $id)->update($validatedData);
