@@ -4,28 +4,27 @@ namespace App\Http\Controllers\api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use App\Models\Color;
+use App\Services\ColorService;
 
 class ColorController extends Controller
 {
+    public function __construct(protected ColorService $colorService){}
+
     public function index(){
-        $colors=DB::table('colors')->get();
-        return response()->json($colors, 200);
+        $colors=this.colorService.getColors();
+        return response()->json(["message" => "success", "data" => $colors], 200);
     }
 
     public function show(Color $color){
         if(!$color){
             return response()->json(["message" => "Color not found."], 404);
         }
-        return response()->json($color, 200);
+        return response()->json(["message" => "success", "data" => $color], 200);
     }
 
     public function create(Request $request){
-        $last_id=DB::table('colors')->insertGetId([
-            "name" => $request->name,
-            "created_at" => now()
-        ]);
+        $last_id=this.colorService.createColor($request);
         if(!$last_id){
             return response()->json(["message" => "Failed to create color."],500);
         }
@@ -33,21 +32,16 @@ class ColorController extends Controller
     }
 
     public function update(Request $request, $id){
-        $color = DB::table('colors')->where('id', $id)->first();
+        $color = this.colorService.getColor($id);
         if (!$color) {
             return response()->json(['message' => 'Color not found'], 404);
         }
-
-        DB::table('colors')->where('id', $id)->update([
-            "name" => $request->name,
-            "updated_at" => now()
-        ]);
-
+        this.colorService.updateColor($request,$id);
         return response()->json(["message" => "Color updated successfully.", 200]);
     }
 
     public function destroy($color){
-        DB::table('colors')->delete($color);
+        this.colorService.destroyColor($color);
         return response()->json(["message" => "Color deleted successfully."], 200);
     }
 }
