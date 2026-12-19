@@ -15,15 +15,21 @@ class ColorController extends Controller
     }
 
     public function show(Color $color){
+        if(!$color){
+            return response()->json(["message" => "Color not found."], 404);
+        }
         return response()->json($color, 200);
     }
 
     public function create(Request $request){
-        $color=DB::table('colors')->insert([
+        $last_id=DB::table('colors')->insertGetId([
             "name" => $request->name,
             "created_at" => now()
         ]);
-        return response()->json($color, 200);
+        if(!$last_id){
+            return response()->json(["message" => "Failed to create color."],500);
+        }
+        return response()->json(["message" => "Color saved successfully."], 201);
     }
 
     public function update(Request $request, $id){
@@ -37,12 +43,11 @@ class ColorController extends Controller
             "updated_at" => now()
         ]);
 
-        return response()->json([
-            "message" => "Color updated successfully.", 200]);
+        return response()->json(["message" => "Color updated successfully.", 200]);
     }
 
     public function destroy($color){
         DB::table('colors')->delete($color);
-        return response()->json("Sikeres törlés.", 200);
+        return response()->json(["message" => "Color deleted successfully."], 200);
     }
 }

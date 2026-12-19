@@ -16,8 +16,6 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */;
 
-
-
 --
 -- Table structure for table `colors`
 --
@@ -32,7 +30,7 @@ CREATE TABLE `colors` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `colors_name_unique` (`name`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -42,14 +40,16 @@ CREATE TABLE `colors` (
 LOCK TABLES `colors` WRITE;
 /*!40000 ALTER TABLE `colors` DISABLE KEYS */;
 INSERT INTO `colors` VALUES
-(1,'piros',NULL,NULL),
-(2,'kék',NULL,NULL),
-(3,'zöld',NULL,NULL),
-(4,'sárga','2026-12-06 17:28:38',NULL),
-(5,'lila','2026-12-06 17:28:48',NULL),
-(6,'barna','2026-12-06 17:28:58',NULL);
+(1,'kék',NULL,NULL),
+(2,'fehér',NULL,NULL),
+(4,'piros',NULL,NULL),
+(6,'fekete',NULL,NULL),
+(7,'szürke',NULL,NULL),
+(8,'bordó',NULL,NULL),
+(9,'hupilila','2026-12-19 05:07:25','2026-12-19 05:21:58');
 /*!40000 ALTER TABLE `colors` ENABLE KEYS */;
 UNLOCK TABLES;
+
 
 --
 -- Table structure for table `types`
@@ -65,7 +65,7 @@ CREATE TABLE `types` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `types_name_unique` (`name`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -75,11 +75,14 @@ CREATE TABLE `types` (
 LOCK TABLES `types` WRITE;
 /*!40000 ALTER TABLE `types` DISABLE KEYS */;
 INSERT INTO `types` VALUES
-(6,'kombi','2026-12-06 17:27:21',NULL),
-(7,'cabriolet','2026-12-06 17:27:34',NULL),
-(8,'egyterű','2026-12-06 17:27:50',NULL);
+(1,'egyterű','2026-12-19 05:34:34',NULL),
+(2,'terepjáró','2026-12-19 05:34:48',NULL),
+(3,'ferdehátú','2026-12-19 05:35:01',NULL),
+(4,'szedán','2026-12-19 05:40:50',NULL),
+(5,'pickup','2026-12-19 05:46:09','2026-12-19 05:46:40');
 /*!40000 ALTER TABLE `types` ENABLE KEYS */;
 UNLOCK TABLES;
+
 
 
 --
@@ -103,7 +106,7 @@ CREATE TABLE `cars` (
   KEY `cars_type_id_foreign` (`type_id`),
   CONSTRAINT `cars_color_id_foreign` FOREIGN KEY (`color_id`) REFERENCES `colors` (`id`),
   CONSTRAINT `cars_type_id_foreign` FOREIGN KEY (`type_id`) REFERENCES `types` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -113,23 +116,11 @@ CREATE TABLE `cars` (
 LOCK TABLES `cars` WRITE;
 /*!40000 ALTER TABLE `cars` DISABLE KEYS */;
 INSERT INTO `cars` VALUES
-(1,'Opel',10,1,6,'2026-12-06 17:30:43',NULL),
-(2,'Suzuki',15,1,7,'2026-12-06 17:31:12',NULL),
-(3,'BMW',15,3,8,'2026-12-06 17:31:39',NULL),
-(4,'Toyota',30,4,6,NULL,NULL),
-(5,'Audi',2,5,8,NULL,NULL),
-(6,'Skoda',2,5,7,NULL,NULL),
-(7,'Renault',5,1,7,NULL,NULL);
+(1,'BMW',15,2,1,'2026-12-19 05:50:24',NULL),
+(2,'Audi',20,7,3,'2026-12-19 05:50:54',NULL),
+(3,'Suzuki',30,4,2,'2026-12-19 05:51:28',NULL);
 /*!40000 ALTER TABLE `cars` ENABLE KEYS */;
 UNLOCK TABLES;
 
 
-/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
-/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
-
--- Dump completed on 2026-12-06 21:46:46
+-- Dump completed on 2026-12-19  8:57:57
