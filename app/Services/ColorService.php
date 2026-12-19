@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Color;
+use Illuminate\Http\Request;
 
 class ColorService
 {
@@ -30,7 +31,7 @@ class ColorService
         ]);
     }
 
-    public function destroyColor($color) {
+    public function destroyColor(Color $color) {
         return DB::table('colors')->delete($color);
     }
 }
