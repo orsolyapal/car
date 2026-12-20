@@ -32,7 +32,7 @@ class TypeService
         ]);
     }
 
-    public function destroyType(Type $type) {
-        return DB::table('types')->delete($type->id);
+    public function destroyType($id) {
+        return DB::table('types')->delete($id);
     }
 }

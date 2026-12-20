@@ -71,7 +71,7 @@ class CarService
         ]);
     }
 
-    public function destroyCar(Car $car) {
-        DB::table('cars')->delete($car);
+    public function destroyCar($id) {
+        DB::table('cars')->delete($id);
     }
 }

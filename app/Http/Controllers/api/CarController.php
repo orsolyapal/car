@@ -55,7 +55,7 @@ class CarController extends Controller
         return $this->sendResponse($car, "Car updated successfully.");
     }
 
-    public function destroy(Car $id)
+    public function destroy($id)
     {
         $car = $this->carService->getCarById($id);
         if (!$car) {

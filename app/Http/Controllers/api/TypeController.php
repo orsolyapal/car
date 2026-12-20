@@ -52,9 +52,9 @@ class TypeController extends Controller
     public function destroy($id){
         $type = $this->typeService->getType($id);
         if(!$type){
-            return $this->sendError('Type not found1', 404);
+            return $this->sendError('Type not found', 404);
         }
-        $deleted = $this->typeService->destroyType($type);
+        $deleted = $this->typeService->destroyType($id);
         if ($deleted === 0) {
             return $this->sendError("Can't delete type: $type->name", 400);
         }
