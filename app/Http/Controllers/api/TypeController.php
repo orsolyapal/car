@@ -6,47 +6,58 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\Type;
+use App\Services\TypeService;
+use App\traits\ResponseHandler;
 
 class TypeController extends Controller
 {
+    use ResponseHandler;
+    public function __construct(protected TypeService $typeService){}
+
     public function index(){
-        $types=DB::table('types')->get();
-        return response()->json($types, 200);
+        $types=$this->typeService->getTypes();
+        return $this->sendResponse($types);
     }
 
-    public function show(Type $type){
+    public function show($id){
+        $type = $this->typeService->getType($id);
         if (!$type) {
-            return response()->json(['message' => 'Type not found'], 404);
+            return $this->sendError('Type not found', 404);
         }
-        return response()->json($type, 200);
+        return $this->sendResponse($type);
     }
 
     public function create(Request $request){         
-        $last_id=DB::table('types')->insertGetId([
-            "name" => $request->name,
-            "created_at" => now()
-        ]);
-
+        $last_id=$this->typeService->createType($request);
         if (!$last_id){
-            return response()->json(["message" => "Failed to create type."], 500);
+            return $this->sendError("Failed to create type.", 500);
         }
-        return response()->json(["message" => "Type saved successfully. (ID: $last_id)"], 201);
+        $type=$this->typeService->getType($last_id);
+        return $this->sendResponse($type, "Type saved successfully.", 201);
     }
 
     public function update(Request $request, $id){
-        $type = DB::table('types')-where('id', $id)->first();
+        $type = $this->typeService->getType($id);
         if (!$type) {
-            return response()->json(["message" => "Type not found."], 404);
+            return $this->sendError("Type not found.", 404);
         }
-        DB::table('types')->where('id', $id)->update([
-            "name" => $request->name,
-            "updated_at" => now()
-        ]);
-        return response()->json(["message"=>"Type updated successfully."], 200);
+        $updated = $this->typeService->updateType($request, $id);
+        if ($updated === 0) {
+            return $this->sendError("Can't update type: $type->name", 400);
+        }
+        $type=$this->typeService->getType($type->id);
+        return $this->sendResponse($type, "Type updated successfully.");
     }
 
     public function destroy($id){
-        DB::table('types')->where('id', $id)->delete();
-        return response()->json(["message"=>"Type deleted successfully."], 200);
+        $type = $this->typeService->getType($id);
+        if(!$type){
+            return $this->sendError('Type not found1', 404);
+        }
+        $deleted = $this->typeService->destroyType($type);
+        if ($deleted === 0) {
+            return $this->sendError("Can't delete type: $type->name", 400);
+        }
+        return $this->sendResponse($type, "Type deleted successfully.");
     }
 }

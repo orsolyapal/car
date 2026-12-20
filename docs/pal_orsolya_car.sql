@@ -94,7 +94,7 @@ DROP TABLE IF EXISTS `cars`;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `cars` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(20) NOT NULL,
+  `name` varchar(10) NOT NULL,
   `amount` int(11) NOT NULL,
   `color_id` bigint(20) unsigned NOT NULL,
   `type_id` bigint(20) unsigned NOT NULL,

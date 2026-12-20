@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Car;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 
 class CarService
 {
@@ -30,10 +31,10 @@ class CarService
 
     public function createCar(Request $request){
         $validatedData = $request->validate([
-            'name' => 'required|string|max:20|unique:cars',
+            'name' => 'required|string|max:10|min:3|unique:cars',
             'amount' => 'required|integer|min:0',
-            'type' => 'required|string|max:20|exists:types,name',
-            'color' => 'required|string|max:20|exists:colors,name',
+            'type' => 'required|string|max:20|min:3|exists:types,name',
+            'color' => 'required|string|max:20|min:3|exists:colors,name',
         ]);
 
         $type = DB::table('types')->where('name', $validatedData['type'])->first();
@@ -47,11 +48,11 @@ class CarService
     }
 
     public function updateCar(Request $request, $id) {
-        return $validatedData = $request->validate([
-            'name' => 'string|max:255',
-            'amount' => 'integer|min:0',
-            'type' => 'required|string|max:20|exists:types,name',
-            'color' => 'required|string|max:20|exists:colors,name',
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:10|min:3',
+            'amount' => 'required|integer|min:0',
+            'type' => 'required|string|max:20|min:3|exists:types,name',
+            'color' => 'required|string|max:20|min:3|exists:colors,name',
         ]);
 
         $type = DB::table('types')->where('name', $validatedData['type'])->first();
@@ -61,7 +62,13 @@ class CarService
         $validatedData['updated_at'] = now();
         unset($validatedData['type'], $validatedData['color']);
 
-        return DB::table('cars')->where('id', $id)->update($validatedData);
+        return DB::table('cars')->where('id', $id)->update([
+                'name' => $validatedData['name'],
+                'amount' => $validatedData['amount'],
+                'type_id' => $validatedData['type_id'],
+                'color_id' => $validatedData['color_id'],
+                'updated_at' => now()
+        ]);
     }
 
     public function destroyCar(Car $car) {

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use App\Models\Type;
 
 class TypeService
 {
@@ -32,6 +33,6 @@ class TypeService
     }
 
     public function destroyType(Type $type) {
-        return DB::table('types')->delete($type);
+        return DB::table('types')->delete($type->id);
     }
 }

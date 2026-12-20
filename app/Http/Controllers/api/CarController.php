@@ -9,57 +9,62 @@ use App\Models\Type;
 use App\Models\Color;
 use Illuminate\Support\Facades\DB;
 use App\Services\CarService;
-
+use App\traits\ResponseHandler;
 
 class CarController extends Controller
 {
+    use ResponseHandler;
     public function __construct(protected CarService $carService){}
 
     public function index()
     {
-        $cars = this.carService.getCars();
-        return response()->json($cars, 200);
+        $cars = $this->carService->getCars();
+        return $this->sendResponse($cars);
     }
 
-    public function show($name)
+    public function show(string $name)
     {
-        $car = this.carService.getCarByName($name);
+        $car = $this->carService->getCarByName($name);
         if (!$car) {
-            return response()->json(['message' => 'Car not found'], 404);
+            return $this->sendError('Car not found', 404);
         }
-        return response()->json($car, 200);
+        return $this->sendResponse($car);
     }
 
     public function create(Request $request)
     {
-        $last_id = this.carService.createCar($request);
-
+        $last_id = $this->carService->createCar($request);
         if (!$last_id) {
-            return response()->json(['message' => 'Failed to create car'], 500);
+            return $this->sendError('Failed to create car', 500);
         }
-        return response()->json([ "message" => "Car saved successfully. (ID: $last_id)"], 201);
+        $car=$this->carService->getCarById($last_id);
+        return $this->sendResponse($car, "Car saved successfully.", 201);
     }
     
     public function update(Request $request, $id)
     {
-        $car = this.carService.getCarById($id);
+        $car=$this->carService->getCarById($id);
         if (!$car) {
-            return response()->json(['message' => 'Car not found'], 404);
+            return $this->sendError('Car not found', 404);
         }
-
-        this.carService.updateCar($request, $id);
-        
-        return response()->json([ "message" => "Car updated successfully.", "data" => $validatedData ], 200);
+        $updated = $this->carService->updateCar($request, $id);
+        if ($updated === 0){
+            $this->sendError("Car not found", 404);
+        }
+        $car = $this->carService->getCarById($id);
+        return $this->sendResponse($car, "Car updated successfully.");
     }
 
-    public function destroy($id)
+    public function destroy(Car $id)
     {
-        $car = this.carService.getCarById($id);
+        $car = $this->carService->getCarById($id);
         if (!$car) {
-            return response()->json(['message' => 'Car not found'], 404);
+            return $this->sendError('Car not found', 404);
         }
-
-        this.carService.destroyCar($id);
-        return response()->json(['message' => 'Car deleted successfully'], 200);
+        $deleted = $this->carService->destroyCar($id);
+        if ($deleted === 0){
+            return $this->sendError('Car not found', 404);
+        }
+        return $this->sendResponse($car, 'Car deleted successfully');
     }
 }
